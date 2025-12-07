@@ -125,4 +125,27 @@ python main.py
 
 ---
 
+## Overfitting Prevention
+
+### Required Tests
+- Train/test MSE gap < 15%
+- Cross-validation variance < 10%
+- Learning curve convergence analysis
+- Regularization parameter sensitivity tests
+
+### Key Checks
+```python
+# Train/test gap check
+train_mse = mean_squared_error(y_train, model.predict(X_train))
+test_mse = mean_squared_error(y_test, model.predict(X_test))
+gap = (test_mse - train_mse) / train_mse
+assert gap < 0.15, f"Overfitting: train_mse={train_mse:.2f}, test_mse={test_mse:.2f}"
+
+# Regularization prevents overfitting
+l2_model = LinearRegression(regularization='l2', lambda_=0.1)
+assert l2_gap <= unregularized_gap, "Regularization should reduce overfitting"
+```
+
+---
+
 ## Status: NOT STARTED

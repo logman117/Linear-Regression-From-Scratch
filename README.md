@@ -148,4 +148,5 @@ assert l2_gap <= unregularized_gap, "Regularization should reduce overfitting"
 
 ---
 
-## Status: NOT STARTED
+## Status: COMPLETE
+- 70 tests passing

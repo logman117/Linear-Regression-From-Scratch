@@ -1,0 +1,9 @@
+# Core
+numpy>=1.24.0
+matplotlib>=3.7.0
+
+# Testing
+pytest>=7.0.0
+
+# Bayesian optimization (optional)
+optuna>=3.0.0

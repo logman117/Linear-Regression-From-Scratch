@@ -17,7 +17,7 @@ Implementing linear regression from scratch using only NumPy to deeply understan
 - Regularization parameter tuning
 
 ### Hardware Optimization
-- **GPU**: RTX 5080 - N/A (educational NumPy implementation)
+- **GPU**: RTX 5090 FE - N/A (educational NumPy implementation)
 - **CPU**: Intel Core Ultra 9 285K - Vectorized NumPy operations
 
 ---
@@ -70,18 +70,21 @@ for i in range(n):
 ```
 02_linear_regression_from_scratch/
 |-- tests/
+|   |-- __init__.py
 |   |-- test_hypothesis.py
 |   |-- test_loss_functions.py
 |   |-- test_gradient_descent.py
-|   +-- test_regularization.py
+|   |-- test_regularization.py
+|   +-- test_bayesian_optimizer.py
 |-- src/
+|   |-- __init__.py
 |   |-- linear_regression.py
 |   |-- loss_functions.py
-|   |-- optimizers.py
-|   +-- regularization.py
-|-- results/
-|   |-- convergence_plot.png
-|   +-- best_fit_line.png
+|   |-- regularization.py
+|   +-- bayesian_optimizer.py
+|-- results/                        (gitignored)
+|-- .gitignore
+|-- LICENSE
 |-- README.md
 |-- requirements.txt
 +-- main.py
@@ -148,5 +151,11 @@ assert l2_gap <= unregularized_gap, "Regularization should reduce overfitting"
 
 ---
 
+## Author
+
+Logan - AI/ML Engineer
+
+---
+
 ## Status: COMPLETE
-- 70 tests passing
+- 70 tests (66 passing, 4 skipped - Optuna integration tests)
